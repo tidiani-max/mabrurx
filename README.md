@@ -1,100 +1,57 @@
-🕌 MabrurX — Django + Firebase App
+# 🕌 MabrurX
+### Django + Firebase Haj & Umrah Management Platform
 
-MabrurX is a Django web platform for managing pilgrims, agencies, and haj/umrah logs.
-It uses Firebase Firestore for data storage and JWT authentication for API security.
+A Django web platform for managing pilgrims, agencies, and Haj/Umrah logs, backed by Firebase Firestore and JWT-authenticated REST APIs.
 
-🧩 Features
+---
 
-🔐 JWT Authentication with Django REST Framework
+## ✨ Features
 
-☁️ Firebase Firestore database integration
+- **JWT Auth:** Protected API endpoints via Django REST Framework.
+- **Firestore Storage:** Cloud data persistence for pilgrims, agencies, and logs.
+- **Role Dashboards:** Dedicated views for Admin, Agency, and Pilgrim workflows.
+- **Real-Time Logs:** Track Haj/Umrah updates and modular Django apps.
 
-🧭 Admin, Agency & Pilgrim dashboards
+---
 
-🕋 Real-time haj/umrah logs
+## 🚀 Getting Started
 
-📦 Modular Django app structure
+### Prerequisites
+- Python **3.10+**, `pip`, Git
+- Firebase project with a downloaded `serviceAccountKey.json`
 
-⚙️ Requirements
+### Installation
 
-Python 3.10+
-
-pip (Python package manager)
-
-Git
-
-A Firebase Project (with a valid serviceAccountKey.json file)
-
-🧱 Installation & Setup
-1️⃣ Clone the Repository
-git clone https://github.com/<your-username>/mabrurx.git
+```bash
+git clone [https://github.com/tidiani-max/mabrurx.git](https://github.com/tidiani-max/mabrurx.git)
 cd mabrurx
-
-2️⃣ Create and Activate a Virtual Environment
 python -m venv venv
-venv\Scripts\activate     # On Windows
-# source venv/bin/activate  # On macOS/Linux
-
-3️⃣ Install Dependencies
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+```
 
-4️⃣ Create a .env File
+### Environment & Firebase Setup
+1. Create `.env` in the project root (never commit it):
+   ```env
+   SECRET_KEY=your-django-secret-key
+   DEBUG=True
+   FIREBASE_KEY=serviceAccountKey.json
+   ```
+2. In Firebase Console → **Project Settings → Service Accounts**, generate a private key and save it as `serviceAccountKey.json` in the project root.
+3. Run migrations and start the server:
+   ```bash
+   python manage.py migrate
+   python manage.py runserver
+   ```
 
-In the project root, create a file named .env and add:
+Open **`http://127.0.0.1:8000`**.
 
-SECRET_KEY=your-django-secret-key
-DEBUG=True
-FIREBASE_KEY=serviceAccountKey.json
+---
 
+## 🧪 Testing
 
-⚠️ Do not commit this file to GitHub.
-
-🔥 Firebase Setup
-
-Go to Firebase Console
-.
-
-Create a new project (if not already done).
-
-In Project Settings → Service Accounts, click “Generate new private key”.
-
-Save the downloaded JSON file as:
-
-serviceAccountKey.json
-
-
-and place it inside your project root folder.
-
-🗃️ Apply Database Migrations
-python manage.py migrate
-
-▶️ Run the Development Server
-python manage.py runserver
-
-
-Then open your browser and visit:
-👉 http://127.0.0.1:8000
-
-🧪 Testing the App
-
-You can test the main features by:
-
-Registering a new user or agency at /register/
-
-Logging in at /login/
-
-Viewing dashboards:
-
-Agency Dashboard → /agency_dashboard
-
-Government Dashboard → /government_dashboard
-
-Checking API endpoints (JWT-protected)
-
-You can use Postman
- or cURL
- to test API calls.
-
-Example API call (replace <token> with your JWT):
-
-curl -H "Authorization: Bearer <token>" http://127.0.0.1:8000/api/pilgrims/
+- **Web routes:** `/register/`, `/login/`, `/agency_dashboard`, `/government_dashboard`
+- **Protected API example (Postman / cURL):**
+  ```bash
+  curl -H "Authorization: Bearer <token>" [http://127.0.0.1:8000/api/pilgrims/](http://127.0.0.1:8000/api/pilgrims/)
+  ```
